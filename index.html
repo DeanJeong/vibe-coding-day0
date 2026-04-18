@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>내 첫번째 아이디어 - 자연 친화 테마</title>
+  
+  <!-- React & ReactDOM (CDN) -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <!-- Babel for parsing JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Google Fonts 적용 (모던한 느낌을 위한 프리텐다드/인터) -->
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+    /* 
+      전역 스타일링: 
+      주어진 이미지인 Black 배경 위에 Pastel Purple과 Forest Green의 대비가 
+      아름답게 나타나도록 다크 모드(Dark Theme) 스타일로 설정 
+    */
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #050505; /* Black에 가까운 극도의 다크 컬러 */
+      font-family: 'Pretendard', sans-serif;
+      overflow: hidden;
+    }
+
+    #root {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* 몽환적인 테마를 표현하기 위한 배경 Glow 효과 (파란색 테마) */
+    .background-glow-cyan {
+      position: absolute;
+      width: 50vw;
+      height: 50vh;
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.3) 0%, transparent 60%);
+      top: 0;
+      left: 0;
+      filter: blur(80px);
+      z-index: 1;
+      animation: floatMove 10s infinite alternate ease-in-out;
+    }
+
+    .background-glow-blue {
+      position: absolute;
+      width: 50vw;
+      height: 50vh;
+      background: radial-gradient(circle, rgba(41, 130, 255, 0.2) 0%, transparent 70%);
+      bottom: 0;
+      right: 0;
+      filter: blur(80px);
+      z-index: 1;
+      animation: floatMove 12s infinite alternate-reverse ease-in-out;
+    }
+
+    /* 메인 컨테이너 글래스모피즘 효과 적용 */
+    .glass-container {
+      position: relative;
+      z-index: 2;
+      padding: 4rem 6rem;
+      border-radius: 24px;
+      /* 파란색 계열을 투명하게 적용하여 은은한 서늘한 유리 질감 구현 */
+      background: rgba(41, 130, 255, 0.04);
+      border: 1px solid rgba(41, 130, 255, 0.15);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(41, 130, 255, 0.2);
+      text-align: center;
+      animation: popIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    /* 텍스트 스타일: 파란색 테마에 맞추고, 크기를 압도적으로 키움 */
+    .title-text {
+      margin: 0;
+      font-size: 6rem; /* 글자 크기 6rem으로 대폭 확대 */
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #3b82f6; /* 생동감 있는 파란색 메인 폰트 */
+      text-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+      position: relative;
+      display: inline-block;
+    }
+
+    /* 텍스트 롤오버(Hover) 시 상호작용 애니메이션 */
+    .title-text::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      transform: scaleX(0);
+      height: 4px;
+      bottom: -10px;
+      left: 0;
+      background-color: #00e5ff; /* 포인트 컬러인 청록색(Cyan) 사용 */
+      transform-origin: bottom right;
+      transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.8);
+    }
+
+    .title-text:hover::after {
+      transform: scaleX(1);
+      transform-origin: bottom left;
+    }
+
+    /* 서브 타이틀(작은 글씨) 스타일 지정 */
+    .subtitle-text {
+      margin-top: 1.5rem;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: #93c5fd; /* 메인 텍스트와 어우러지는 파스텔 블루 */
+      letter-spacing: -0.01em;
+    }
+
+    /* 마이크로 애니메이션 정의 */
+    @keyframes floatMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-30px, 30px); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* 부드러운 시작(Fade) 효과를 위한 설정 */
+    .fade-enter {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .fade-enter-active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- React 애플리케이션 마운트 위치 -->
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useEffect, useState } = React;
+
+    // 메인 컴포넌트 (Functional Component, Hooks 중심 로직)
+    const App = () => {
+      // 컴포넌트 마운트 시 애니메이션 적용을 위한 상태 관리
+      const [isMounted, setIsMounted] = useState(false);
+
+      useEffect(() => {
+        // 리액트 첫 렌더링 직후 애니메이션 트리거
+        const timer = setTimeout(() => setIsMounted(true), 100);
+        return () => clearTimeout(timer); // 메모리 누수 방지(에러 처리 및 클린업)
+      }, []);
+
+      return (
+        <React.Fragment>
+          {/* 공간감을 더해주는 배경 다이나믹 Glow (파란색 테마 기반) */}
+          <div className="background-glow-cyan"></div>
+          <div className="background-glow-blue"></div>
+
+          {/* 중앙 컨텐츠 영역 */}
+          <div className="glass-container">
+            <h1 className={`title-text ${isMounted ? 'fade-enter-active' : 'fade-enter'}`}>
+              내 첫 번째 아이디어
+            </h1>
+            <p 
+              className={`subtitle-text ${isMounted ? 'fade-enter-active' : 'fade-enter'}`}
+              style={{ transitionDelay: '0.2s' }}
+            >
+              환영합니다. 당신의 상상력을 펼쳐보세요.
+            </p>
+          </div>
+        </React.Fragment>
+      );
+    };
+
+    // React 18 렌더링 방식 적용
+    const rootElement = document.getElementById('root');
+    const root = ReactDOM.createRoot(rootElement);
+    root.render(<App />);
+  </script>
+</body>
+</html>
